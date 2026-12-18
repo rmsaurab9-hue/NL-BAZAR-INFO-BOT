@@ -4,7 +4,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-     await update.message.reply_text('Bot is running!')
+    await update.message.reply_text('Bot is running!')
 
 async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.split()
@@ -12,7 +12,7 @@ async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
         player_id = text[1]
         url = f'https://fff-info/get/?uid={player_id}'
         headers = {'x-key': '2tl8O4TxVllC6wcOT7tOImNIXwRMOougyl1NzYPnjb0'}
-        try::
+        try:
             response = requests.get(url, headers=headers)
             if response.status_code == 200:
                 data = response.json()
