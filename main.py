@@ -16,3 +16,9 @@ if __name__ == '__main__':
     start_handler = CommandHandler("start", start)
     application.add_handler(start_handler)
     application.run_polling()
+# আপনার এপিআই কি এখানে বসান
+API_KEY = "2tl8O4TxVllC6wcOT7tOImNIXwRMOougyl1NzYPnjb0"
+
+def get_game_data(player_uid):
+    headers = {"x-api-key": API_KEY}
+    url = f"https://ff-info/get/?uid={player_uid}"—
