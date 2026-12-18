@@ -4,7 +4,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text('Bot is running!')
+     await update.message.reply_text('Bot is running!')
 
 async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.split()
