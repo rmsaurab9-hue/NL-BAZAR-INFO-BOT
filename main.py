@@ -35,27 +35,49 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not context.args:
-        await update.message.reply_text("ব্যবহার: /info <UID>")
+        await update.message.reply_text("ব্যবহার: /info <UID> [REGION]\nউদাহরণ: /info 2312730961 BD")
         return
 
-    uid = context.args[0]
+    params = {"uid": context.args[0]}
+    if len(context.args) > 1:
+        params["region"] = context.args[1].upper()
+
     try:
         response = requests.get(
             API_URL,
-            params={"uid": uid},
-            headers={"X-Key": API_KEY},
-            timeout=15,
+            params=params,
+            headers={"x-api-key": API_KEY},
+            timeout=30,
         )
-        logger.info("Status: %s | Body: %s", response.status_code, response.text[:200])
+        logger.info("Status: %s | Body: %s", response.status_code, response.text[:300])
 
-        if response.status_code == 200:
-            await update.message.reply_text(str(response.json())[:4000])
-        else:
-            await update.message.reply_text(f"Data fetch failed ({response.status_code}).")
+        try:
+            data = response.json()
+        except ValueError:
+            await update.message.reply_text(f"API error ({response.status_code}):\n{response.text[:500]}")
+            return
+
+        if response.status_code != 200:
+            await update.message.reply_text(f"API error ({response.status_code}): {data.get('error', data)}")
+            return
+
+        acc = data.get("AccountInfo", {})
+        prof = data.get("AccountProfileInfo", {})
+        guild = data.get("GuildInfo", {})
+        msg = (
+            f"👤 নাম: {acc.get('AccountName')}\n"
+            f"🆔 UID: {data.get('SocialInfo', {}).get('accountId')}\n"
+            f"🌍 রিজিয়ন: {acc.get('AccountRegion')}\n"
+            f"⭐ লেভেল: {acc.get('AccountLevel')}\n"
+            f"❤️ লাইক: {acc.get('AccountLikes')}\n"
+            f"🏆 BR র‍্যাংক পয়েন্ট: {prof.get('BrRankPoint')}\n"
+            f"⚔️ CS র‍্যাংক পয়েন্ট: {prof.get('CsRankPoint')}\n"
+            f"🛡 গিল্ড: {guild.get('GuildName', 'নেই')} (Lv {guild.get('GuildLevel', '-')})"
+        )
+        await update.message.reply_text(msg)
     except Exception as e:
         logger.exception("Request failed")
         await update.message.reply_text(f"Error: {e}")
-
 
 import asyncio
 
