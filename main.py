@@ -40,7 +40,7 @@ async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == '__main__':
     threading.Thread(target=run_server, daemon=True).start()
 
-    application = ApplicationBuilder().token('9055308567:AAEI5w2tivcFdHS9icNYqkuUZdp9k3pDX2Y').build()
+    application = ApplicationBuilder().token('9055308567:AAEi5W2tiVcFDhS9icNYqkuUZdp9k39dX2Y').build()
 
     application.add_handler(CommandHandler('start', start))
     application.add_handler(CommandHandler('info', get_game_data))
