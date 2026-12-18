@@ -10,10 +10,9 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-BOT_TOKEN = os.environ["9055308567:AAEi5W2tiVcFDhS9icNYqkuUZdp9k39dX2Y"]
-API_KEY = os.environ["2tl8O4TxVllC6wcOT7tOImNIXwRMOougyl1NzYPnjb0"]
-API_URL = os.environ["https://api.gameskinbo.com"]
-
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+API_KEY = os.environ["API_KEY"]
+API_URL = os.environ["API_URL"]
 
 class HealthCheckHandler(BaseHTTPRequestHandler):
     def do_GET(self):
