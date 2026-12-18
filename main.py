@@ -1,4 +1,4 @@
-এখানে পুরো কোডটি দেওয়া হলো। এটি কপি করে আপনার `main.py` ফাইলে বসিয়ে দিন:
+`main.py`
 
 import os
 import requests
