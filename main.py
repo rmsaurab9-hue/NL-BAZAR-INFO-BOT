@@ -57,8 +57,12 @@ async def get_game_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(f"Error: {e}")
 
 
+import asyncio
+
 if __name__ == "__main__":
     threading.Thread(target=run_server, daemon=True).start()
+
+    asyncio.set_event_loop(asyncio.new_event_loop())
 
     app = ApplicationBuilder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
